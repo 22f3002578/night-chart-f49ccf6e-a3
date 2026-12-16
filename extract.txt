@@ -1,0 +1,6 @@
+1. Open the chart page, save the HTML.
+2. Regex-extract each point's label and base64 PNG from the embedded `points` JSON (labels D01..D12).
+3. Decode PNGs to files and read the digits visually (tooltip image = exact value).
+4. Sanity check: value/bucket roughly consistent with the plotted height.
+5. Write report.json.
+Python: re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html) -> base64.b64decode -> write PNG.
